@@ -132,7 +132,7 @@ $(OBJPATH)/$(UTIL_OBJ):	$(SRCPATH)/$(UTIL_FILE)
 
 # Full-size definition of Fortran blank common for the macOS linker.
 $(BLANK_COMMON_OBJ):	$(SRCPATH)/blank_common.c
-	cc -O2 -fno-common -DLBLRTM_BLANK_COMMON_BYTES=$(BLANK_COMMON_BYTES) -c -o $@ $<
+	cc -O2 -fPIC -fno-common -DLBLRTM_BLANK_COMMON_BYTES=$(BLANK_COMMON_BYTES) -c -o $@ $<
 lblparams.mod:	$(SRCPATH)/lblparams.f90
 	$(FC) -c $(FCFLAG) $< -o $(OBJPATH)/lblparams.o
 phys_consts.mod:	$(SRCPATH)/phys_consts.f90
@@ -161,4 +161,3 @@ else
 build : $(OBJPATH)/lblrtm.o $(OBJPATH)/oprop.o $(OBJPATH)/contnm.o $(OBJPATH)/xmerge.o $(OBJPATH)/testmm.o $(OBJPATH)/lblatm.o $(OBJPATH)/lbllow.o $(OBJPATH)/postsub.o  $(OBJPATH)/pltlbl.o $(OBJPATH)/lbldum.o $(OBJPATH)/solar.o $(OBJPATH)/nonlte.o $(OBJPATH)/fftscn$(FFTEXT).o  $(OBJPATH)/$(UTIL_OBJ) $(OBJPATH)/phys_consts.o $(OBJPATH)/planet_earth.o $(OBJPATH)/lblparams.o $(OBJPATH)/struct_types.o $(OBJPATH)/solar_cycle.o $(BLANK_COMMON_OBJ)
 	$(FC) $(FCFLAG) -o ../$(OUTPUT) $^
 endif
-
