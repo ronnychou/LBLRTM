@@ -5,7 +5,7 @@
 ADDLIB = 
 
 NETCDF = yes
-NCL = /usr/lib
-NCI = /usr/include
+NCL = /Users/zrl/sci_lib/netcdf/lib
+NCI = /Users/zrl/sci_lib/netcdf/include
 INCLUDES:= -I. -I$(NCI) 
 
