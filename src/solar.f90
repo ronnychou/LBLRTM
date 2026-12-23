@@ -1158,7 +1158,7 @@ SUBROUTINE SOLIN_tri (V1P,V2P,DVP,NLIM,KFILE,XARRAY,KEOF)
 
    do ivar=1,3
       CALL BUFIN_sgl (kfil_s,keof_s,xarray_s(1),nlimbf)
-      xarray(1:nlimbf,ivar) = xarray_s
+      xarray(1:nlimbf,ivar) = xarray_s(1:nlimbf)
       !if (ivar.eq.1) then
       !   do il=1,nlimbf
       !      print *, xarray(il,ivar)
