@@ -1,5 +1,5 @@
 /*
- * Public C API of liblblrtm_{sgl,dbl}.dylib (see lblrtm_wrapper.c).
+ * Public C API of liblblrtm_{sgl,dbl}.so (see lblrtm_wrapper.c).
  *
  *   #include "lblrtm_api.h"
  *   char msg[LBLRTM_MSG_MAX];

@@ -1,16 +1,16 @@
 /*
- * In-process C shim for LBLRTM (macOS / gfortran).
+ * In-process C shim for LBLRTM (gfortran, .so shared library).
  *
  * This file, together with the already compiled LBLRTM object files and the
  * small Fortran helper in lblrtm_helper.f90, is linked into
- * liblblrtm_{sgl,dbl}.dylib.  It lets Python (ctypes) or any C host run a
+ * liblblrtm_{sgl,dbl}.so.  It lets Python (ctypes) or any C host run a
  * complete LBLRTM case without spawning a separate process:
  *
  *   lblrtm_run("/path/with/TAPE5", msg, sizeof msg);
  *
  * The shim is intentionally thin:
  *  - the gfortran generated C entry point (_main) of the Fortran program is
- *    called through a dylib-internal alias (the symbol is not exported);
+ *    called through a shared-library-internal alias (the symbol is not exported);
  *  - Fortran STOP (gfortran _gfortran_stop_string / _gfortran_stop_numeric)
  *    is intercepted with setjmp/longjmp instead of terminating the host
  *    process; the message and an exit status are returned to the caller;
@@ -38,15 +38,20 @@ static int g_active = 0;
 static int g_stop_code = 0;
 static char g_message[LBLRTM_MSG_MAX];
 
-/* _main is the gfortran-generated C main() of the Fortran program. */
+/* _main (Mach-O) / main (ELF) is the gfortran-generated C main() of the
+ * Fortran program. */
+#ifdef __APPLE__
 extern int lblrtm_program_main(int argc, char **argv) __asm__("_main");
+#else
+extern int lblrtm_program_main(int argc, char **argv) __asm__("main");
+#endif
 /* Fortran helper: close/flush every open LBLRTM unit (7..999). */
 extern void lblrtm_close_units_(void);
 
 const char *
 lblrtm_version(void)
 {
-    return "lblrtm-dylib-1";
+    return "lblrtm-shared-1";
 }
 
 static void

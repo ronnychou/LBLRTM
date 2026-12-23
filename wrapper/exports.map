@@ -1,0 +1,8 @@
+{
+  global:
+    lblrtm_run;
+    lblrtm_version;
+    lblrtm_last_message;
+  local:
+    *;
+};

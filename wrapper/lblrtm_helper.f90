@@ -1,4 +1,4 @@
-! Helper for the LBLRTM shared-library wrapper (lblrtm_wrapper.c).
+! Helper for the LBLRTM .so wrapper (lblrtm_wrapper.c).
 ! Closes (and therefore flushes) every Fortran unit opened by LBLRTM.
 ! Units 5 and 6 (process stdin/stdout/stderr) are deliberately left alone;
 ! LBLRTM itself uses units 55 (TAPE5) and 66 (TAPE6).
